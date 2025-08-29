@@ -1,21 +1,24 @@
-import { UpperCasePipe } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
 
 @Component({
-  templateUrl: 'hero-page.component.html',
-  imports: [UpperCasePipe],
+  standalone: true,
+  templateUrl: 'hero-page.html',
 })
-
 export class HeroPageComponent {
   name = signal('Ironman');
   age = signal(45);
+  capitallizedName = computed(() =>
+    this.name().toUpperCase(),
+  );
 
   heroDescription = computed(() => {
     const description = `${this.name()} - ${this.age()}`;
     return description;
   });
-
-  capitallizedName = computed(() => this.name().toUpperCase());
 
   changeHero() {
     this.name.set('Spiderman');

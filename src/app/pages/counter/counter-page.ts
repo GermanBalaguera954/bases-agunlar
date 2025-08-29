@@ -1,13 +1,14 @@
-import { Component, signal } from "@angular/core";
+import { Component, signal } from '@angular/core';
 
 @Component({
-  templateUrl: './counter-page.component.html',
+  templateUrl: './counter-page.html',
   styles: `
     button {
       padding: 5px;
       margin: 5px 10;
       width: 80px;
-      } `
+    }
+  `,
 })
 export class CounterPageComponent {
   counter = 10;
@@ -15,12 +16,13 @@ export class CounterPageComponent {
 
   increaseBy(value: number) {
     this.counter += value;
-    this.counterSignal.update(current => current + value);
+    this.counterSignal.update(
+      (current) => current + value,
+    );
   }
 
   resetCounter() {
     this.counter = 0;
     this.counterSignal.set(0);
   }
-
 }
